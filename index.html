@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diksha Singh — Full Stack &amp; AI/ML Developer</title>
+
+    <!-- Google Fonts: Instrument Serif (editorial italics), Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =========================================================
+           1. WARM EDITORIAL DESIGN TOKENS (MATCHING REFERENCE REEL)
+        ========================================================= */
+        :root {
+            --paper: #f3f1eb;
+            --paper-elevated: #faf9f5;
+            --paper-muted: #e9e5dc;
+            --ink: #171717;
+            --ink-soft: #57534e;
+            --ink-faint: #8c877f;
+            --line: rgba(23, 23, 23, 0.11);
+            --line-strong: rgba(23, 23, 23, 0.22);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-serif-ed {
+            font-family: 'Instrument Serif', Georgia, serif;
+        }
+
+        .font-mono-ed {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Subtle paper grain overlay */
+        .paper-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.28;
+            background-image: radial-gradient(rgba(23, 23, 23, 0.06) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* =========================================================
+           2. HERO GIANT WATERMARK & PORTRAIT STAGE
+        ========================================================= */
+        .hero-watermark {
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 0.82;
+            color: #e4e0d5;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Soundwave animation for the talking intro button */
+        .eq-bar {
+            width: 2.5px;
+            height: 5px;
+            border-radius: 99px;
+            background: currentColor;
+            transition: height 0.15s ease;
+        }
+        .is-speaking .eq-bar {
+            animation: eqPulse 0.65s ease-in-out infinite alternate;
+        }
+        .is-speaking .eq-bar:nth-child(1) { animation-delay: 0.0s; }
+        .is-speaking .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+        .is-speaking .eq-bar:nth-child(3) { animation-delay: 0.34s; }
+        .is-speaking .eq-bar:nth-child(4) { animation-delay: 0.12s; }
+
+        @keyframes eqPulse {
+            0% { height: 4px; }
+            100% { height: 15px; }
+        }
+
+        /* Full-body standing hero stage (matches reference reel) */
+        .standing-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+        .standing-figure-wrap {
+            position: relative;
+            width: 240px;
+            height: 390px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            transform-origin: bottom center;
+            animation: naturalIdle 4.8s ease-in-out infinite;
+            transition: transform 0.35s ease;
+        }
+        @media (min-width: 640px) {
+            .standing-figure-wrap {
+                width: 290px;
+                height: 460px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .standing-figure-wrap {
+                width: 320px;
+                height: 510px;
+            }
+        }
+        .standing-stage.is-talking .standing-figure-wrap {
+            animation: talkingMotion 1.15s ease-in-out infinite;
+        }
+        .standing-media {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: bottom center;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        /* Soft edge feathering so studio photos melt into the warm paper */
+        .blend-soft {
+            -webkit-mask-image: radial-gradient(ellipse 72% 84% at 50% 48%, #000 58%, transparent 100%);
+            mask-image: radial-gradient(ellipse 72% 84% at 50% 48%, #000 58%, transparent 100%);
+        }
+        /* Multiply blend makes white/light studio backgrounds disappear completely */
+        .blend-multiply {
+            mix-blend-mode: multiply;
+            contrast: 1.04;
+            -webkit-mask-image: radial-gradient(ellipse 82% 90% at 50% 50%, #000 72%, transparent 100%);
+            mask-image: radial-gradient(ellipse 82% 90% at 50% 50%, #000 72%, transparent 100%);
+        }
+        .floor-shadow {
+            width: 150px;
+            height: 16px;
+            margin-top: -10px;
+            border-radius: 9999px;
+            background: radial-gradient(ellipse at center, rgba(23, 23, 23, 0.24) 0%, rgba(23, 23, 23, 0) 72%);
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+        .standing-stage.is-talking .floor-shadow {
+            transform: scaleX(1.12);
+            opacity: 0.95;
+        }
+
+        @keyframes naturalIdle {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-4px) scale(1.008); }
+        }
+        @keyframes talkingMotion {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1.01); }
+            25% { transform: translateY(-5px) rotate(-0.8deg) scale(1.018); }
+            60% { transform: translateY(-2px) rotate(0.9deg) scale(1.014); }
+            80% { transform: translateY(-4px) rotate(-0.4deg) scale(1.016); }
+        }
+
+        /* =========================================================
+           3. 3D FLIP DEVELOPER ID CARD (ABOUT SECTION)
+        ========================================================= */
+        .id-perspective {
+            perspective: 1200px;
+        }
+        .id-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        .id-perspective:hover .id-card-inner,
+        .id-perspective.flipped .id-card-inner {
+            transform: rotateY(180deg);
+        }
+        .id-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 24px 48px -18px rgba(23, 23, 23, 0.22);
+            border: 1px solid var(--line);
+        }
+        .id-back {
+            transform: rotateY(180deg);
+        }
+
+        /* =========================================================
+           4. PERIODIC TABLE OF STACK TILES
+        ========================================================= */
+        .pt-tile {
+            background: #faf9f5;
+            border: 1px solid var(--line);
+            border-radius: 0.75rem;
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+        .pt-tile:hover,
+        .pt-tile.tile-active {
+            transform: translateY(-3px) scale(1.03);
+            background: #171717 !important;
+            color: #faf9f5 !important;
+            border-color: #171717 !important;
+            box-shadow: 0 12px 24px -10px rgba(23, 23, 23, 0.45);
+            z-index: 5;
+        }
+        .pt-tile.tile-dimmed {
+            opacity: 0.24;
+        }
+        .pt-tile.tile-lit {
+            background: #171717;
+            color: #faf9f5;
+            border-color: #171717;
+        }
+
+        /* Family accent tones */
+        .fam-languages { background-color: #efece3; }
+        .fam-frontend  { background-color: #e8eef4; }
+        .fam-backend   { background-color: #ece8f3; }
+        .fam-ai        { background-color: #f4ebe6; }
+        .fam-databases { background-color: #e6f0ec; }
+        .fam-tools     { background-color: #f1eee4; }
+
+        /* =========================================================
+           5. HORIZONTAL ACCORDION PROJECT DECK ("THINGS I'VE BUILT")
+        ========================================================= */
+        .work-panel {
+            transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+            border: 1px solid var(--line);
+            background: var(--paper-elevated);
+            border-radius: 1.25rem;
+            overflow: hidden;
+        }
+        @media (min-width: 1024px) {
+            .work-deck {
+                display: flex;
+                gap: 0.85rem;
+                min-height: 460px;
+            }
+            .work-panel {
+                flex: 0 0 82px;
+                cursor: pointer;
+                position: relative;
+            }
+            .work-panel.expanded {
+                flex: 1 1 0%;
+                cursor: default;
+            }
+            .work-panel:not(.expanded):hover {
+                background: #ece8de;
+            }
+            .work-vertical-strip {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: space-between;
+                height: 100%;
+                padding: 1.5rem 0.5rem;
+            }
+            .work-panel.expanded .work-vertical-strip {
+                display: none;
+            }
+            .work-expanded-body {
+                display: none;
+            }
+            .work-panel.expanded .work-expanded-body {
+                display: grid;
+            }
+            .vertical-title {
+                writing-mode: vertical-rl;
+                transform: rotate(180deg);
+                white-space: nowrap;
+            }
+        }
+        @media (max-width: 1023px) {
+            .work-deck {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .work-vertical-strip {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 1.25rem 1.5rem;
+                cursor: pointer;
+            }
+            .work-panel.expanded .work-vertical-strip {
+                display: none;
+            }
+            .work-expanded-body {
+                display: none;
+            }
+            .work-panel.expanded .work-expanded-body {
+                display: grid;
+            }
+        }
+
+        /* =========================================================
+           6. CERTIFICATIONS HOVER ROW ("ALWAYS LEARNING")
+        ========================================================= */
+        .cert-row {
+            border-bottom: 1px solid var(--line);
+            transition: background-color 0.22s ease, color 0.22s ease, padding-left 0.22s ease;
+        }
+        .cert-row:hover,
+        .cert-row.cert-active {
+            background-color: #171717;
+            color: #faf9f5;
+            border-radius: 0.75rem;
+            border-bottom-color: transparent;
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
+        }
+        .cert-row:hover .cert-sub,
+        .cert-row.cert-active .cert-sub {
+            color: #a8a29e;
+        }
+
+        /* =========================================================
+           7. SCROLL REVEAL & PRINT RESUME
+        ========================================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #resumeModalContent, #resumeModalContent * { visibility: visible; }
+            #resumeModalContent {
+                position: fixed;
+                inset: 0;
+                background: #ffffff !important;
+                color: #171717 !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 24px !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="relative">
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         STICKY EDITORIAL NAVBAR (MATCHES REFERENCE REEL)
+    ========================================================= -->
+    <header class="sticky top-0 z-40 py-3.5 px-4 sm:px-8 transition-all" style="background: rgba(243, 241, 235, 0.86); backdrop-filter: blur(14px);">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <!-- Left: Monogram + Name -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <span class="w-8 h-8 rounded-full border border-neutral-900/20 bg-[#faf9f5] flex items-center justify-center text-xs font-bold tracking-tight group-hover:bg-neutral-900 group-hover:text-white transition-colors">DS</span>
+                <span class="text-sm font-semibold tracking-tight text-neutral-900">Diksha Singh</span>
+            </a>
+
+            <!-- Center: Floating Pill Nav -->
+            <nav class="hidden md:flex items-center gap-1 p-1 rounded-full bg-[#faf9f5]/90 border border-neutral-900/10 shadow-sm text-xs font-medium" aria-label="Primary Navigation">
+                <a href="#about" class="nav-pill px-3.5 py-1.5 rounded-full text-neutral-600 hover:text-neutral-900 transition-colors">About</a>
+                <a href="#skills" class="nav-pill px-3.5 py-1.5 rounded-full text-neutral-600 hover:text-neutral-900 transition-colors">Skills</a>
+                <a href="#work" class="nav-pill px-3.5 py-1.5 rounded-full text-neutral-600 hover:text-neutral-900 transition-colors">Work</a>
+                <a href="#experience" class="nav-pill px-3.5 py-1.5 rounded-full text-neutral-600 hover:text-neutral-900 transition-colors">Experience</a>
+                <a href="#achievements" class="nav-pill px-3.5 py-1.5 rounded-full text-neutral-600 hover:text-neutral-900 transition-colors">Achievements</a>
+                <a href="#contact" class="nav-pill px-3.5 py-1.5 rounded-full text-neutral-600 hover:text-neutral-900 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Right: Voice Intro Toggle & Mobile Menu -->
+            <div class="flex items-center gap-2">
+                <button id="navVoiceBtn" onclick="toggleVoiceIntro()" title="Play / Stop Diksha's Voice Intro" class="h-9 px-3.5 rounded-full bg-neutral-900 text-[#faf9f5] text-xs font-medium inline-flex items-center gap-2 hover:bg-neutral-800 transition-all shadow-sm">
+                    <span id="navEq" class="flex items-center gap-0.5 h-4">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                    </span>
+                    <span id="navVoiceLabel" class="hidden sm:inline">Play Intro</span>
+                </button>
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-full border border-neutral-900/15 bg-[#faf9f5] flex items-center justify-center" aria-label="Menu">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden mt-3 p-3 rounded-2xl bg-[#faf9f5] border border-neutral-900/10 shadow-lg space-y-1 text-sm">
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-neutral-100">About</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-neutral-100">Skills</a>
+            <a href="#work" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-neutral-100">Work</a>
+            <a href="#experience" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-neutral-100">Experience</a>
+            <a href="#achievements" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-neutral-100">Achievements</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-neutral-100">Contact</a>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         HERO SECTION (GIANT WATERMARK + CENTER PORTRAIT + VOICE)
+    ========================================================= -->
+    <section id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-16 sm:pt-10 sm:pb-24 min-h-[86vh] flex flex-col justify-between overflow-hidden">
+        <!-- Giant Background Watermark Name -->
+        <div class="relative flex items-center justify-center min-h-[420px] sm:min-h-[500px] lg:min-h-[550px]">
+            <h1 aria-hidden="true" class="hero-watermark absolute inset-x-0 text-center text-[22vw] sm:text-[18vw] lg:text-[13.5rem] whitespace-nowrap select-none">
+                DIKSHA
+            </h1>
+
+            <!-- Center Full-Body Standing Figure Stage (Click Diksha to start/stop intro) -->
+            <div class="relative z-10 flex flex-col items-center">
+                <div id="standingStage" class="standing-stage group" onclick="toggleVoiceIntro()" title="Click Diksha to hear her introduction">
+                    <div class="standing-figure-wrap">
+                        <!-- Lip-Synced Talking Video (loads ./intro.mp4 if present, or uploaded .mp4) -->
+                        <video id="heroVideo" playsinline class="standing-media blend-multiply hidden"></video>
+
+                        <!-- Clean Standing Stage Fallback until talking video is loaded -->
+                        <div id="heroPhotoFallback" onclick="event.stopPropagation()" class="w-60 sm:w-64 h-[350px] sm:h-[400px] rounded-[2rem] border border-dashed border-neutral-900/20 bg-[#faf9f5]/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center shadow-sm">
+                            <div class="w-16 h-16 rounded-full bg-neutral-900 text-[#faf9f5] flex items-center justify-center font-serif-ed italic text-2xl mb-3">DS</div>
+                            <p class="font-bold text-sm text-neutral-900">Standing Video Intro</p>
+                            <p class="text-[11px] text-neutral-500 mt-1.5 mb-4 leading-relaxed">
+                                Load your talking video (<code class="font-mono-ed text-neutral-900">intro.mp4</code>) so you stand right here and introduce yourself.
+                            </p>
+                            <div class="flex flex-col gap-2 w-full">
+                                <button type="button" onclick="document.getElementById('videoInput').click()" class="w-full px-4 py-2 rounded-full bg-neutral-900 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors">
+                                    Load Talking Video (.mp4)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Realistic Soft Floor Shadow under her feet -->
+                    <div id="floorShadow" class="floor-shadow hidden"></div>
+
+                    <!-- Subtle Speaking Indicator Badge -->
+                    <div id="speakingBadge" class="hidden absolute top-3 right-0 sm:-right-6 px-3 py-1 rounded-full bg-neutral-900 text-[#faf9f5] text-[10px] font-mono-ed uppercase tracking-wider shadow-lg items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Speaking</span>
+                    </div>
+                </div>
+
+                <!-- Live Speaking Subtitle Pill (appears while Diksha introduces herself) -->
+                <div id="heroCaptionPill" class="hidden mt-3 max-w-lg px-4 py-2 rounded-full bg-neutral-900 text-[#faf9f5] text-xs text-center shadow-lg leading-relaxed">
+                    <span id="heroCaptionText"></span>
+                </div>
+
+                <!-- Compact Controls below the standing figure -->
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                    <button type="button" onclick="toggleVoiceIntro()" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900 text-[#faf9f5] text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-sm">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <span id="heroVoiceCta">Play Diksha's Intro</span>
+                    </button>
+                    <button id="loadVideoBtn" type="button" onclick="document.getElementById('videoInput').click()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#faf9f5] border border-neutral-900/15 text-xs font-medium text-neutral-700 hover:border-neutral-900 transition-colors">
+                        <span>Load Talking Video (.mp4)</span>
+                    </button>
+                    <button id="blendToggleBtn" type="button" onclick="toggleBlendMode()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#faf9f5] border border-neutral-900/15 text-xs font-mono-ed text-neutral-700 hover:border-neutral-900 transition-colors" title="Switch between seamless white-background removal and soft edge">
+                        <span>Blend: Seamless</span>
+                    </button>
+                    <button id="downloadEmbeddedBtn" type="button" onclick="downloadEmbeddedHtml()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors shadow-sm">
+                        <span>Save HTML with Video</span>
+                    </button>
+                </div>
+
+                <input type="file" id="videoInput" accept="video/mp4,video/webm" class="hidden" onchange="handleVideoUpload(event)">
+            </div>
+        </div>
+
+        <!-- Hero Bottom Bar (Left Title / Right Explore Work + Links) -->
+        <div class="relative z-10 mt-8 pt-6 border-t border-neutral-900/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <p class="font-mono-ed text-[11px] uppercase tracking-[0.2em] text-neutral-500 mb-2">DIKSHA SINGH</p>
+                <h2 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.03] text-neutral-900">
+                    Full Stack &amp; AI<br>Developer<span class="text-neutral-400">.</span>
+                </h2>
+                <p class="mt-3 text-xs sm:text-sm text-neutral-500 font-medium">
+                    Creative developer &middot; Java, Spring Boot, Python &amp; AI/ML technology
+                </p>
+            </div>
+
+            <div class="flex flex-col items-start md:items-end gap-3">
+                <a href="#work" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-neutral-900 text-[#faf9f5] text-sm font-semibold hover:bg-neutral-800 transition-all shadow-md hover:-translate-y-0.5">
+                    <span>Explore work</span>
+                    <span>&rarr;</span>
+                </a>
+                <div class="flex items-center gap-4 text-xs font-medium text-neutral-500">
+                    <a href="#contact" class="hover:text-neutral-900 transition-colors">Let's talk</a>
+                    <span>&middot;</span>
+                    <button onclick="openResumeModal()" class="hover:text-neutral-900 transition-colors">Resume &nearr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 space-y-24 sm:space-y-32 pb-24">
+
+        <!-- =========================================================
+             01. ABOUT SECTION (BIO + 3D FLIP DEVELOPER ID + QUICK FACTS)
+        ========================================================= -->
+        <section id="about" class="reveal scroll-mt-24 pt-6 border-t border-neutral-900/10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <!-- Left: Editorial Intro -->
+                <div class="lg:col-span-4 space-y-5">
+                    <p class="font-mono-ed text-[11px] uppercase tracking-[0.2em] text-neutral-500">01 &nbsp; ABOUT</p>
+                    <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-neutral-900">
+                        Hi, I'm <span class="font-serif-ed italic font-normal">Diksha.</span>
+                    </h2>
+                    <p class="text-sm text-neutral-600 leading-relaxed">
+                        A passionate Computer Science student dedicated to building user-centric, AI-driven applications. Strong foundation in <strong class="text-neutral-900">Java, Spring Boot, and Python</strong>, developing scalable backend systems, optimizing complex SQL queries, and leveraging data to create intuitive user experiences.
+                    </p>
+                    <p class="text-sm text-neutral-500 leading-relaxed">
+                        I work across frontend, backend, REST APIs, databases, and applied AI/ML (LLMs, RAG, NLP &amp; OCR).
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                        <button onclick="openResumeModal()" class="px-4 py-2 rounded-full bg-neutral-900 text-[#faf9f5] text-xs font-semibold hover:bg-neutral-800 transition-colors">
+                            Resume &darr;
+                        </button>
+                        <a href="https://github.com/Diksha-Singh-28" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-[#faf9f5] border border-neutral-900/15 text-xs font-semibold text-neutral-800 hover:border-neutral-900 transition-colors">
+                            GitHub &nearr;
+                        </a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-[#faf9f5] border border-neutral-900/15 text-xs font-semibold text-neutral-800 hover:border-neutral-900 transition-colors">
+                            LinkedIn &nearr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Center: Interactive 3D Flip Developer ID Card -->
+                <div class="lg:col-span-4 flex flex-col items-center">
+                    <div id="devIdCard" onclick="this.classList.toggle('flipped')" class="id-perspective w-64 sm:w-72 h-[370px] cursor-pointer" title="Hover or click to flip ID card">
+                        <div class="id-card-inner">
+                            <!-- FRONT OF ID CARD -->
+                            <div class="id-face bg-[#faf9f5] flex flex-col justify-between">
+                                <!-- Dark Top Band -->
+                                <div class="bg-neutral-900 text-[#faf9f5] px-5 pt-4 pb-3.5">
+                                    <div class="w-10 h-1.5 rounded-full bg-neutral-700 mx-auto mb-3"></div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="font-mono-ed text-[10px] tracking-[0.18em] text-neutral-300">DEVELOPER ID</p>
+                                            <p class="text-[10px] text-neutral-500 mt-0.5">SRM IST &middot; CSE</p>
+                                        </div>
+                                        <span class="w-6 h-6 rounded-full border border-neutral-700 flex items-center justify-center text-[10px] font-mono-ed text-neutral-300">DS</span>
+                                    </div>
+                                </div>
+
+                                <!-- Middle Portrait -->
+                                <div class="px-5 py-4 flex flex-col items-center text-center">
+                                    <div class="w-28 h-28 rounded-2xl overflow-hidden border border-neutral-900/10 bg-[#ebe7dd] mb-3 flex items-center justify-center">
+                                        <img id="idCardPhoto" src="./photo.jpg" alt="Diksha Singh ID" class="w-full h-full object-cover object-top hidden" onload="this.classList.remove('hidden'); document.getElementById('idCardInitials').classList.add('hidden');">
+                                        <span id="idCardInitials" class="font-serif-ed italic text-3xl text-neutral-700">DS</span>
+                                    </div>
+                                    <p class="font-bold text-sm tracking-wide text-neutral-900 uppercase">DIKSHA SINGH</p>
+                                    <p class="text-[11px] text-neutral-500 mt-0.5">Full-Stack &amp; AI/ML Engineer</p>
+                                </div>
+
+                                <!-- Bottom Meta Strip -->
+                                <div class="px-5 py-3 border-t border-neutral-900/10 bg-[#f3f1eb] flex items-center justify-between text-[10px] font-mono-ed text-neutral-600">
+                                    <div><span class="block text-neutral-400 text-[9px]">ID</span>DS-2026</div>
+                                    <div><span class="block text-neutral-400 text-[9px]">CGPA</span>9.53/10</div>
+                                    <div><span class="block text-neutral-400 text-[9px]">BATCH</span>2026</div>
+                                </div>
+                            </div>
+
+                            <!-- BACK OF ID CARD (Matches "What I am" in video) -->
+                            <div class="id-face id-back bg-[#faf9f5] p-6 flex flex-col justify-between">
+                                <div>
+                                    <div class="w-10 h-1.5 rounded-full bg-neutral-200 mx-auto mb-5"></div>
+                                    <p class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-neutral-400 mb-1">PROFILE CARD</p>
+                                    <h3 class="text-xl font-bold text-neutral-900 mb-4">What I am</h3>
+                                    <ul class="space-y-3 text-xs text-neutral-700 font-medium">
+                                        <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>Full-Stack &amp; Backend Developer</li>
+                                        <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>B.Tech CSE Undergrad (9.53 CGPA)</li>
+                                        <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>AI/ML, NLP &amp; RAG Builder</li>
+                                        <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>Algorithmic Problem Solver</li>
+                                    </ul>
+                                </div>
+                                <div class="pt-4 border-t border-neutral-900/10 flex items-end justify-between">
+                                    <span class="font-serif-ed italic text-2xl text-neutral-800">Diksha</span>
+                                    <span class="font-mono-ed text-[10px] text-neutral-400">OPEN TO WORK</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="font-mono-ed text-[10px] text-neutral-400 mt-3 uppercase tracking-widest">Hover or tap card to flip</p>
+                </div>
+
+                <!-- Right: Quick Facts Table + Quote -->
+                <div class="lg:col-span-4 space-y-5">
+                    <p class="font-mono-ed text-[11px] uppercase tracking-[0.2em] text-neutral-500">QUICK FACTS</p>
+                    <dl class="divide-y divide-neutral-900/10 text-xs sm:text-sm">
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-neutral-500">Based in</dt>
+                            <dd class="font-semibold text-neutral-900 text-right">New Delhi, India</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-neutral-500">Studying</dt>
+                            <dd class="font-semibold text-neutral-900 text-right">B.Tech, CSE (SRM IST)</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-neutral-500">Batch</dt>
+                            <dd class="font-semibold text-neutral-900 text-right">2022 – 2026</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-neutral-500">Interned at</dt>
+                            <dd class="font-semibold text-neutral-900 text-right">Infosys Springboard &amp; YBI</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-neutral-500">Focus</dt>
+                            <dd class="font-semibold text-neutral-900 text-right">Full-Stack &middot; Backend &middot; AI</dd>
+                        </div>
+                    </dl>
+                    <p class="font-serif-ed italic text-xl sm:text-2xl text-neutral-700 pt-2">
+                        &ldquo;From the database to the last pixel.&rdquo;
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             02. SKILLS — "THE PERIODIC TABLE OF MY STACK."
+        ========================================================= -->
+        <section id="skills" class="reveal scroll-mt-24 pt-6 border-t border-neutral-900/10 space-y-8">
+            <div class="max-w-2xl space-y-2">
+                <p class="font-mono-ed text-[11px] uppercase tracking-[0.2em] text-neutral-500">02 &nbsp; SKILLS</p>
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-neutral-900">
+                    The periodic table of my <span class="font-serif-ed italic font-normal">stack.</span>
+                </h2>
+                <p class="text-sm text-neutral-500">
+                    28 elements in six families. Hover a tile to inspect it, or pick a family below to light it up.
+                </p>
+            </div>
+
+            <!-- Family Filter Pills -->
+            <div id="familyFilterBar" class="flex flex-wrap items-center gap-2"></div>
+
+            <!-- Periodic Table Grid + Right Inspector Panel -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div id="periodicGrid" class="lg:col-span-8 grid grid-cols-4 sm:grid-cols-7 gap-2.5"></div>
+
+                <!-- Right Live Inspector Card (Matches video's right-side tech preview) -->
+                <div class="lg:col-span-4 rounded-2xl bg-[#faf9f5] border border-neutral-900/12 p-7 min-h-[290px] flex flex-col items-center justify-center text-center shadow-sm sticky top-24">
+                    <span id="inspAtomic" class="font-mono-ed text-xs text-neutral-400 uppercase tracking-widest mb-3">ELEMENT 01 &middot; LANGUAGES</span>
+                    <div id="inspBadge" class="w-20 h-20 rounded-2xl bg-neutral-900 text-[#faf9f5] flex items-center justify-center text-3xl font-extrabold tracking-tight shadow-md mb-4">
+                        Jv
+                    </div>
+                    <h3 id="inspName" class="text-2xl font-bold text-neutral-900">Java</h3>
+                    <p id="inspDesc" class="text-xs sm:text-sm text-neutral-500 mt-2 max-w-xs leading-relaxed">
+                        Core language for object-oriented architecture, Data Structures, Algorithms, and Spring Boot microservices.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             03. WORK — "THINGS I'VE BUILT." (HORIZONTAL ACCORDION DECK)
+        ========================================================= -->
+        <section id="work" class="reveal scroll-mt-24 pt-6 border-t border-neutral-900/10 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <p class="font-mono-ed text-[11px] uppercase tracking-[0.2em] text-neutral-500 mb-2">03 &nbsp; SELECTED WORK</p>
+                    <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-neutral-900">
+                        Things I've <span class="font-serif-ed italic font-normal">built.</span>
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-neutral-500 max-w-xs">
+                    Click any panel to expand it, or browse live repositories synced from <span class="font-mono-ed text-neutral-900">@Diksha-Singh-28</span>.
+                </p>
+            </div>
+
+            <!-- Interactive Accordion Deck -->
+            <div id="workDeck" class="work-deck">
+                <!-- Panel 01: Realtime Code Editor -->
+                <article class="work-panel expanded" onclick="expandWorkPanel(0)">
+                    <div class="work-vertical-strip">
+                        <span class="font-mono-ed text-xs text-neutral-400">01</span>
+                        <span class="vertical-title font-bold text-sm text-neutral-800">Realtime Code Editor</span>
+                        <span class="w-6 h-6 rounded-full border border-neutral-900/15 flex items-center justify-center text-xs">&rarr;</span>
+                    </div>
+                    <div class="work-expanded-body grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 h-full items-center">
+                        <div class="md:col-span-7 space-y-4">
+                            <div class="flex items-center gap-3 font-mono-ed text-[11px] uppercase tracking-wider text-neutral-500">
+                                <span>01</span>
+                                <span>&middot;</span>
+                                <span>FULL-STACK &middot; REAL-TIME &middot; 2026</span>
+                            </div>
+                            <h3 class="text-3xl font-bold tracking-tight text-neutral-900">Realtime Code Editor</h3>
+                            <p class="text-sm text-neutral-600 leading-relaxed">
+                                Engineered a collaborative real-time code editor featuring multi-room synchronization and live syntax highlighting using Socket.io and CodeMirror.
+                            </p>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-neutral-700 font-medium">
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>Multi-room live sync</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>User presence indicators</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>1-click Room ID copy</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>Race-condition prevention</li>
+                            </ul>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">React.js</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">Node.js</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">Express.js</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">Socket.io</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">CodeMirror</span>
+                            </div>
+                            <div class="pt-2">
+                                <a href="https://github.com/Diksha-Singh-28" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors">
+                                    <span>View on GitHub</span>
+                                    <span>&nearr;</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Editorial UI Mockup Card -->
+                        <div class="md:col-span-5 rounded-2xl bg-[#f3f1eb] border border-neutral-900/10 p-5 space-y-4">
+                            <div class="flex items-center justify-between font-mono-ed text-[10px] text-neutral-500">
+                                <span>ROOM: #DS-4092</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-800 font-semibold">LIVE &bull; 3 PEERS</span>
+                            </div>
+                            <div class="rounded-xl bg-[#faf9f5] border border-neutral-900/10 p-4 font-mono-ed text-[11px] space-y-1.5 text-neutral-700">
+                                <p><span class="text-neutral-400">01</span> <span class="font-semibold text-neutral-900">socket.on</span>('code-change', (delta) =&gt; {</p>
+                                <p><span class="text-neutral-400">02</span> &nbsp;&nbsp;editor.<span class="font-semibold">applySync</span>(roomId, delta);</p>
+                                <p><span class="text-neutral-400">03</span> &nbsp;&nbsp;broadcastPeers(activeUsers);</p>
+                                <p><span class="text-neutral-400">04</span> });</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-1">
+                                <div class="flex -space-x-2">
+                                    <span class="w-7 h-7 rounded-full bg-neutral-900 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#f3f1eb]">DS</span>
+                                    <span class="w-7 h-7 rounded-full bg-neutral-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#f3f1eb]">AK</span>
+                                    <span class="w-7 h-7 rounded-full bg-neutral-400 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#f3f1eb]">RV</span>
+                                </div>
+                                <span class="font-mono-ed text-[10px] text-neutral-500">Latency &lt; 25ms</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Panel 02: Automated PDF to Video Synthesis -->
+                <article class="work-panel" onclick="expandWorkPanel(1)">
+                    <div class="work-vertical-strip">
+                        <span class="font-mono-ed text-xs text-neutral-400">02</span>
+                        <span class="vertical-title font-bold text-sm text-neutral-800">Automated PDF to Video Synthesis</span>
+                        <span class="w-6 h-6 rounded-full border border-neutral-900/15 flex items-center justify-center text-xs">&rarr;</span>
+                    </div>
+                    <div class="work-expanded-body grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 h-full items-center">
+                        <div class="md:col-span-7 space-y-4">
+                            <div class="flex items-center gap-3 font-mono-ed text-[11px] uppercase tracking-wider text-neutral-500">
+                                <span>02</span>
+                                <span>&middot;</span>
+                                <span>NLP &middot; MULTIMEDIA &middot; 2026</span>
+                            </div>
+                            <h3 class="text-3xl font-bold tracking-tight text-neutral-900">Automated PDF to Video Synthesis</h3>
+                            <p class="text-sm text-neutral-600 leading-relaxed">
+                                Converts PDF documents into animated video presentations using Remotion and NLP, supporting multiple scene types (stack, focus, switch, fan) with smooth transitions and auto-calculated duration.
+                            </p>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-neutral-700 font-medium">
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>4 Dynamic Scene Modes</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>Background Music Sync</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>Typing-Effect Captions</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>2x Resolution Page Zoom</li>
+                            </ul>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">React</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">TypeScript</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">Remotion</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">react-pdf</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">PDF.js</span>
+                            </div>
+                            <div class="pt-2">
+                                <a href="https://github.com/Diksha-Singh-28" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors">
+                                    <span>View on GitHub</span>
+                                    <span>&nearr;</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-5 rounded-2xl bg-[#f3f1eb] border border-neutral-900/10 p-5 space-y-4">
+                            <div class="flex items-center justify-between font-mono-ed text-[10px] text-neutral-500">
+                                <span>REMOTION PIPELINE</span>
+                                <span class="px-2 py-0.5 rounded-full bg-neutral-900 text-white">60 FPS</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="rounded-lg bg-[#faf9f5] border border-neutral-900/10 p-3 text-center">
+                                    <p class="font-mono-ed text-[10px] text-neutral-400">STEP 1</p>
+                                    <p class="text-xs font-bold mt-1">PDF.js</p>
+                                </div>
+                                <div class="rounded-lg bg-[#faf9f5] border border-neutral-900/10 p-3 text-center">
+                                    <p class="font-mono-ed text-[10px] text-neutral-400">STEP 2</p>
+                                    <p class="text-xs font-bold mt-1">NLP</p>
+                                </div>
+                                <div class="rounded-lg bg-neutral-900 text-white p-3 text-center">
+                                    <p class="font-mono-ed text-[10px] text-neutral-400">STEP 3</p>
+                                    <p class="text-xs font-bold mt-1">MP4</p>
+                                </div>
+                            </div>
+                            <div class="h-2 rounded-full bg-neutral-300 overflow-hidden">
+                                <div class="h-full w-4/5 bg-neutral-900 rounded-full"></div>
+                            </div>
+                            <p class="font-mono-ed text-[10px] text-neutral-500">Scenes: Stack &bull; Focus &bull; Switch &bull; Fan</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Panel 03: FastAPI RESTful Data Microservice -->
+                <article class="work-panel" onclick="expandWorkPanel(2)">
+                    <div class="work-vertical-strip">
+                        <span class="font-mono-ed text-xs text-neutral-400">03</span>
+                        <span class="vertical-title font-bold text-sm text-neutral-800">FastAPI Data Microservice</span>
+                        <span class="w-6 h-6 rounded-full border border-neutral-900/15 flex items-center justify-center text-xs">&rarr;</span>
+                    </div>
+                    <div class="work-expanded-body grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 h-full items-center">
+                        <div class="md:col-span-7 space-y-4">
+                            <div class="flex items-center gap-3 font-mono-ed text-[11px] uppercase tracking-wider text-neutral-500">
+                                <span>03</span>
+                                <span>&middot;</span>
+                                <span>BACKEND &middot; YBI FOUNDATION &middot; 2024</span>
+                            </div>
+                            <h3 class="text-3xl font-bold tracking-tight text-neutral-900">FastAPI Data Microservice</h3>
+                            <p class="text-sm text-neutral-600 leading-relaxed">
+                                Architected and developed a RESTful microservice using Python and FastAPI for data-centric operations, paired with optimized ANSI SQL queries on a MySQL backend.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">Python</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">FastAPI</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">MySQL</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">ANSI SQL</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 text-[11px] font-mono-ed">REST APIs</span>
+                            </div>
+                            <div class="pt-2 flex flex-wrap gap-2">
+                                <a href="https://drive.google.com/file/d/1aU_GQhHNSgpQARrGbCDJhTZo7jx8B4-7/view?usp=sharing" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors">
+                                    <span>View Certificate</span>
+                                    <span>&nearr;</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-5 rounded-2xl bg-[#f3f1eb] border border-neutral-900/10 p-5 space-y-3 font-mono-ed text-[11px]">
+                            <p class="text-neutral-400">API ENDPOINTS</p>
+                            <div class="p-3 rounded-xl bg-[#faf9f5] border border-neutral-900/10 flex justify-between">
+                                <span class="font-bold text-emerald-700">GET</span>
+                                <span>/api/v1/records</span>
+                                <span class="text-neutral-400">200 OK</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#faf9f5] border border-neutral-900/10 flex justify-between">
+                                <span class="font-bold text-sky-700">POST</span>
+                                <span>/api/v1/analytics</span>
+                                <span class="text-neutral-400">201</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#faf9f5] border border-neutral-900/10 flex justify-between">
+                                <span class="font-bold text-amber-700">SQL</span>
+                                <span>Indexed Query Plan</span>
+                                <span class="text-neutral-400">Fast</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Panel 04: Live GitHub Repositories -->
+                <article class="work-panel" onclick="expandWorkPanel(3)">
+                    <div class="work-vertical-strip">
+                        <span class="font-mono-ed text-xs text-neutral-400">04</span>
+                        <span class="vertical-title font-bold text-sm text-neutral-800">All GitHub Repositories</span>
+                        <span class="w-6 h-6 rounded-full border border-neutral-900/15 flex items-center justify-center text-xs">&rarr;</span>
+                    </div>
+                    <div class="work-expanded-body grid-cols-1 gap-4 p-6 sm:p-8 h-full">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <p class="font-mono-ed text-[11px] uppercase tracking-wider text-neutral-500">04 &middot; LIVE GITHUB FEED</p>
+                                <h3 class="text-2xl font-bold text-neutral-900 mt-0.5">@Diksha-Singh-28 Repositories</h3>
+                            </div>
+                            <span id="ghBadge" class="px-3 py-1 rounded-full bg-[#f3f1eb] border border-neutral-900/10 font-mono-ed text-[11px] text-neutral-600">Syncing...</span>
+                        </div>
+                        <div id="ghRepoList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[300px] overflow-y-auto pr-1"></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             04. CERTIFICATIONS — "ALWAYS LEARNING."
+        ========================================================= -->
+        <section id="certifications" class="reveal scroll-mt-24 pt-6 border-t border-neutral-900/10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-4 space-y-3">
+                    <p class="font-mono-ed text-[11px] uppercase tracking-[0.2em] text-neutral-500">04 &nbsp; CERTIFICATIONS</p>
+                    <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-neutral-900 leading-[1.05]">
+                        Always<br><span class="font-serif-ed italic font-normal">learning.</span>
+                    </h2>
+                    <p class="text-sm text-neutral-500 leading-relaxed pt-1">
+                        6 verified certifications across Artificial Intelligence, Generative AI, Cloud Computing, Web3, and Data Science.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-8">
+                    <div class="cert-row cert-active py-5 px-3 flex items-center justify-between gap-4 cursor-pointer" onmouseenter="setActiveCert(this)">
+                        <div class="flex items-baseline gap-5">
+                            <span class="font-mono-ed text-xs opacity-60">01</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg">AI for All</h3>
+                                <p class="cert-sub text-xs text-neutral-500 mt-0.5">NVIDIA</p>
+                            </div>
+                        </div>
+                        <span class="font-mono-ed text-xs opacity-70">&nearr;</span>
+                    </div>
+
+                    <div class="cert-row py-5 px-3 flex items-center justify-between gap-4 cursor-pointer" onmouseenter="setActiveCert(this)">
+                        <div class="flex items-baseline gap-5">
+                            <span class="font-mono-ed text-xs opacity-60">02</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg">GenAI for Everyone</h3>
+                                <p class="cert-sub text-xs text-neutral-500 mt-0.5">Coursera</p>
+                            </div>
+                        </div>
+                        <span class="font-mono-ed text-xs opacity-70">&nearr;</span>
+                    </div>
+
+                    <div class="cert-row py-5 px-3 flex items-center justify-between gap-4 cursor-pointer" onmouseenter="setActiveCert(this)">
+                        <div class="flex items-baseline gap-5">
+                            <span class="font-mono-ed text-xs opacity-60">03</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg">Full Stack WEB3 Developer</h3>
+                                <p class="cert-sub text-xs text-neutral-500 mt-0.5">C# Corner</p>
+                            </div>
+                        </div>
+                        <span class="font-mono-ed text-xs opacity-70">&nearr;</span>
+                    </div>
+
+                    <div class="cert-row py-5 px-3 flex items-center justify-between gap-4 cursor-pointer" onmouseenter="setActiveCert(this)">
+                        <div class="flex items-baseline gap-5">
+                            <span class="font-mono-ed text-xs opacity-60">04</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg">Big Data and Data Science Bootcamp</h3>
+                                <p class="cert-sub text-xs text-neutral-500 mt-0.5">CDAC Noida (2024)</p>
+                            </div>
+                        </div>
+                        <span class="font-mono-ed text-xs opacity-70">&nearr;</span>
+                    </div>
+
+                    <div class="cert-row py-5 px-3 flex items-center justify-between gap-4 cursor-pointer" onmouseenter="setActiveCert(this)">
+                        <div class="flex items-baseline gap-5">
+                            <span class="font-mono-ed text-xs opacity-60">05</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg">Cloud Computing and Distributed Systems</h3>
+                                <p class="cert-sub text-xs text-neutral-500 mt-0.5">NPTEL</p>
+                            </div>
+                        </div>
+                        <span class="font-mono-ed text-xs opacity-70">&nearr;</span>
+                    </div>
+
+                    <div class="cert-row py-5 px-3 flex items-center justify-between gap-4 cursor-pointer" onmouseenter="setActiveCert(this)">
+                        <div class="flex items-baseline gap-5">
+                            <span class="font-mono-ed text-xs opacity-60">06</span>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg">Solutions Architecture Job Simulation</h3>
+                                <p class="cert-sub text-xs text-neutral-500 mt-0.5">AWS</p>
+                            </div>
+                        </div>
+                        <span class="font-mono-ed text-xs opacity-70">&nearr;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             05. EXPERIENCE & EDUCATION (GIANT YEAR EDITORIAL TIMELINE)
+        ========================================================= -->
+        <section id="experience" class="reveal scroll-mt-24 pt-6 border-t border-neutral-900/10 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <p class="font-mono-ed text-[11px] uppercase tracking-[0.2em] text-neutral-500 mb-2">05 &nbsp; EXPERIENCE</p>
+                    <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-neutral-900">
+                        Education &amp; <span class="font-serif-ed italic font-normal">experience.</span>
+                    </h2>
+                </div>
+                <!-- Year Selector Pills -->
+                <div class="flex items-center gap-2">
+                    <button onclick="selectTimeline(0)" data-tl="0" class="tl-btn px-4 py-1.5 rounded-full text-xs font-mono-ed bg-neutral-900 text-white">2026</button>
+                    <button onclick="selectTimeline(1)" data-tl="1" class="tl-btn px-4 py-1.5 rounded-full text-xs font-mono-ed bg-[#faf9f5] border border-neutral-900/15 text-neutral-600">2024</button>
+                    <button onclick="selectTimeline(2)" data-tl="2" class="tl-btn px-4 py-1.5 rounded-full text-xs font-mono-ed bg-[#faf9f5] border border-neutral-900/15 text-neutral-600">2022</button>
+                    <button onclick="selectTimeline(3)" data-tl="3" class="tl-btn px-4 py-1.5 rounded-full text-xs font-mono-ed bg-[#faf9f5] border border-neutral-900/15 text-neutral-600">2020</button>
+                </div>
+            </div>
+
+            <!-- Interactive Giant-Year Stage (Matches video 0:26-0:27) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div id="timelineCard" class="lg:col-span-7 rounded-3xl bg-[#faf9f5] border border-neutral-900/10 p-7 sm:p-9 shadow-sm space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+                <div class="lg:col-span-5 flex items-center justify-center lg:justify-end">
+                    <span id="timelineBigYear" class="text-[6.5rem] sm:text-[9rem] font-extrabold tracking-tighter leading-none text-neutral-900 select-none">2026</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             06. ACHIEVEMENTS — "PROUD MOMENTS."
+        ========================================================= -->
+        <section id="achievements" class="reveal scroll-mt-24 pt-6 border-t border-neutral-900/10 space-y-8">
+            <div>
+                <p class="font-mono-ed text-[11px] uppercase tracking-[0.2em] text-neutral-500 mb-2">06 &nbsp; ACHIEVEMENTS</p>
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-neutral-900">
+                    Proud <span class="font-serif-ed italic font-normal">moments.</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="rounded-2xl bg-[#faf9f5] border border-neutral-900/10 p-6 flex flex-col justify-between min-h-[210px] hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between font-mono-ed text-[11px] text-neutral-400">
+                        <span>ACADEMICS</span>
+                        <span>01 / 04</span>
+                    </div>
+                    <div class="my-4">
+                        <p class="text-5xl font-extrabold tracking-tight text-neutral-900">9.53</p>
+                        <p class="font-mono-ed text-[10px] uppercase tracking-widest text-neutral-500 mt-1">CGPA OUT OF 10</p>
+                    </div>
+                    <p class="text-xs text-neutral-500">B.Tech CSE at SRM Institute of Science &amp; Technology.</p>
+                </div>
+
+                <div class="rounded-2xl bg-[#faf9f5] border border-neutral-900/10 p-6 flex flex-col justify-between min-h-[210px] hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between font-mono-ed text-[11px] text-neutral-400">
+                        <span>INTERNSHIPS</span>
+                        <span>02 / 04</span>
+                    </div>
+                    <div class="my-4">
+                        <p class="text-5xl font-extrabold tracking-tight text-neutral-900">2</p>
+                        <p class="font-mono-ed text-[10px] uppercase tracking-widest text-neutral-500 mt-1">VIRTUAL INTERNSHIPS</p>
+                    </div>
+                    <p class="text-xs text-neutral-500">Infosys Springboard &amp; YBI Foundation (Python &amp; FastAPI).</p>
+                </div>
+
+                <div class="rounded-2xl bg-[#faf9f5] border border-neutral-900/10 p-6 flex flex-col justify-between min-h-[210px] hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between font-mono-ed text-[11px] text-neutral-400">
+                        <span>CREDENTIALS</span>
+                        <span>03 / 04</span>
+                    </div>
+                    <div class="my-4">
+                        <p class="text-5xl font-extrabold tracking-tight text-neutral-900">6+</p>
+                        <p class="font-mono-ed text-[10px] uppercase tracking-widest text-neutral-500 mt-1">CERTIFICATIONS</p>
+                    </div>
+                    <p class="text-xs text-neutral-500">NVIDIA, AWS, Coursera, NPTEL, CDAC Noida &amp; C# Corner.</p>
+                </div>
+
+                <div class="rounded-2xl bg-neutral-900 text-[#faf9f5] p-6 flex flex-col justify-between min-h-[210px] hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between font-mono-ed text-[11px] text-neutral-400">
+                        <span>CAREER GOALS</span>
+                        <span>04 / 04</span>
+                    </div>
+                    <div class="my-4">
+                        <p class="text-4xl font-extrabold tracking-tight">2026</p>
+                        <p class="font-mono-ed text-[10px] uppercase tracking-widest text-neutral-400 mt-1">OPEN TO WORK</p>
+                    </div>
+                    <p class="text-xs text-neutral-300">Seeking SDE, Backend, Full-Stack &amp; AI/ML roles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             07. CONTACT — "LET'S BUILD SOMETHING."
+        ========================================================= -->
+        <section id="contact" class="reveal scroll-mt-24 pt-6 border-t border-neutral-900/10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-6 space-y-5">
+                    <p class="font-mono-ed text-[11px] uppercase tracking-[0.2em] text-neutral-500">07 &nbsp; CONTACT</p>
+                    <h2 class="text-4xl sm:text-6xl font-bold tracking-tight text-neutral-900 leading-[1.03]">
+                        Let's build<br><span class="font-serif-ed italic font-normal">something.</span>
+                    </h2>
+                    <p class="text-sm text-neutral-600 max-w-md leading-relaxed">
+                        Looking for a dedicated Software Engineer, Backend Developer, Full-Stack Developer, or AI/ML Engineer? Write to me directly.
+                    </p>
+
+                    <div class="pt-2 space-y-3">
+                        <div>
+                            <p class="font-mono-ed text-[10px] uppercase tracking-widest text-neutral-400">WRITE TO ME</p>
+                            <div class="flex items-center gap-3 mt-1">
+                                <a href="mailto:diksha87037@gmail.com" class="text-lg sm:text-xl font-bold text-neutral-900 hover:underline">diksha87037@gmail.com</a>
+                                <button onclick="copyEmail()" class="px-2.5 py-1 rounded-full border border-neutral-900/15 bg-[#faf9f5] font-mono-ed text-[10px] hover:bg-neutral-900 hover:text-white transition-colors">COPY</button>
+                            </div>
+                        </div>
+                        <p class="text-xs font-mono-ed text-neutral-500">+91-9341999052 &middot; New Delhi, India</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <a href="https://github.com/Diksha-Singh-28" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#faf9f5] border border-neutral-900/15 text-xs font-medium hover:bg-neutral-900 hover:text-white transition-colors">GitHub &nearr;</a>
+                            <a href="https://leetcode.com/u/Diksha_Singh_14/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#faf9f5] border border-neutral-900/15 text-xs font-medium hover:bg-neutral-900 hover:text-white transition-colors">LeetCode &nearr;</a>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#faf9f5] border border-neutral-900/15 text-xs font-medium hover:bg-neutral-900 hover:text-white transition-colors">LinkedIn &nearr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 rounded-3xl bg-[#faf9f5] border border-neutral-900/10 p-6 sm:p-8 shadow-sm">
+                    <form id="contactForm" novalidate class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cName" class="block font-mono-ed text-[10px] uppercase tracking-widest text-neutral-500 mb-1.5">Name</label>
+                                <input type="text" id="cName" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl bg-[#f3f1eb] border border-neutral-900/10 text-sm focus:outline-none focus:border-neutral-900">
+                                <p id="errName" class="hidden text-xs text-red-600 mt-1">Please enter your name.</p>
+                            </div>
+                            <div>
+                                <label for="cEmail" class="block font-mono-ed text-[10px] uppercase tracking-widest text-neutral-500 mb-1.5">Email</label>
+                                <input type="email" id="cEmail" required placeholder="you@company.com" class="w-full px-4 py-2.5 rounded-xl bg-[#f3f1eb] border border-neutral-900/10 text-sm focus:outline-none focus:border-neutral-900">
+                                <p id="errEmail" class="hidden text-xs text-red-600 mt-1">Please enter a valid email.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="cMessage" class="block font-mono-ed text-[10px] uppercase tracking-widest text-neutral-500 mb-1.5">Message</label>
+                            <textarea id="cMessage" rows="4" required placeholder="Hi Diksha, let's talk about a role..." class="w-full px-4 py-2.5 rounded-xl bg-[#f3f1eb] border border-neutral-900/10 text-sm focus:outline-none focus:border-neutral-900 resize-none"></textarea>
+                            <p id="errMsg" class="hidden text-xs text-red-600 mt-1">Please write at least 10 characters.</p>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-full bg-neutral-900 text-[#faf9f5] text-sm font-semibold hover:bg-neutral-800 transition-colors">
+                            Send message &rarr;
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         PRINTABLE RESUME MODAL
+    ========================================================= -->
+    <div id="resumeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-neutral-950/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div id="resumeModalContent" class="w-full max-w-3xl rounded-3xl bg-[#faf9f5] border border-neutral-900/15 shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-neutral-900/10 flex items-center justify-between no-print">
+                <h3 class="font-bold text-base">Resume — Diksha Singh</h3>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="px-4 py-1.5 rounded-full bg-neutral-900 text-white text-xs font-semibold">Print / Save PDF</button>
+                    <button onclick="closeResumeModal()" class="text-neutral-500 hover:text-neutral-900 text-2xl leading-none px-1">&times;</button>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 space-y-5 max-h-[76vh] overflow-y-auto text-sm">
+                <div class="flex items-center gap-4 pb-4 border-b border-neutral-900/10">
+                    <img id="resumePhoto" src="./photo.jpg" alt="Diksha Singh" class="w-16 h-16 rounded-2xl object-cover object-top border border-neutral-900/10 hidden shrink-0" onload="this.classList.remove('hidden');">
+                    <div>
+                        <h2 class="text-2xl font-bold text-neutral-900">Diksha Singh</h2>
+                        <p class="font-mono-ed text-xs text-neutral-500 mt-0.5">New Delhi, India &middot; +91-9341999052 &middot; diksha87037@gmail.com</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-mono-ed text-[11px] uppercase tracking-widest text-neutral-400 mb-1">Education</h4>
+                    <p class="font-bold text-neutral-900">SRM Institute of Science and Technology — B.Tech CSE (CGPA: 9.53/10) &middot; 2022–2026</p>
+                    <p class="text-xs text-neutral-600 mt-0.5">Model School Dalmianagar — Class XII PCMC (80.04%) &middot; Class X General (78%)</p>
+                </div>
+                <div>
+                    <h4 class="font-mono-ed text-[11px] uppercase tracking-widest text-neutral-400 mb-1">Experience</h4>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-neutral-700 list-disc list-inside">
+                        <li><strong>Infosys Springboard (Jun–Jul 2024):</strong> Mentee, Data Analysis with Python — Pandas, NumPy, Matplotlib BI dashboards.</li>
+                        <li><strong>YBI Foundation (Jun–Jul 2024):</strong> Intern, Python Programming — FastAPI RESTful microservice &amp; ANSI SQL optimization for MySQL.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-mono-ed text-[11px] uppercase tracking-widest text-neutral-400 mb-1">Projects</h4>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-neutral-700 list-disc list-inside">
+                        <li><strong>Realtime Code Editor (2026):</strong> React.js, Node.js, Express.js, Socket.io, CodeMirror.</li>
+                        <li><strong>Automated PDF to Video Synthesis (2026):</strong> React, TypeScript, Remotion, react-pdf, PDF.js.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-mono-ed text-[11px] uppercase tracking-widest text-neutral-400 mb-1">Technical Skills</h4>
+                    <p class="text-xs text-neutral-600 leading-relaxed">Java, Python, SQL, JavaScript (ES6), HTML, CSS, FastAPI, Spring Boot, Node.js, React, LLMs, RAG, NLP (SpaCy), OCR (Tesseract), Pandas, NumPy, Scikit-learn, PostgreSQL, MySQL, MongoDB, SQL Server, Docker, Git, GitHub, Maven, Postman, AWS.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-neutral-900 text-[#faf9f5] text-xs font-mono-ed shadow-xl">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toastText">Done</span>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: FAST VOICE INTRO, PERIODIC TABLE, TIMELINE & GITHUB
+    ========================================================= -->
+    <script>
+        const GITHUB_USER = 'Diksha-Singh-28';
+
+        /* ---------------------------------------------------------
+           1. FAST VOICE INTRO & TALKING VIDEO PLAYBACK CONTROLLER
+        --------------------------------------------------------- */
+        const VOICE_INTRO_SCRIPT =
+            "Hi, I'm Diksha Singh! I'm a Computer Science undergrad at SRM IST with a 9.53 CGPA, and a Full Stack and AI Developer skilled in Java, Spring Boot, Python, FastAPI, React, and LLMs. I've interned at Infosys Springboard and YBI Foundation, and built projects like a Realtime Code Editor and an Automated PDF to Video Synthesizer. I'm open to Software Engineer, Backend, Full-Stack, and AI roles. Welcome to my portfolio!";
+
+        let isSpeaking = false;
+        let hasTalkingVideo = false;
+
+        function setVoiceUI(active, showCaption = false) {
+            isSpeaking = active;
+            const navEq = document.getElementById('navEq');
+            const navLabel = document.getElementById('navVoiceLabel');
+            const heroCta = document.getElementById('heroVoiceCta');
+            const stage = document.getElementById('standingStage');
+            const badge = document.getElementById('speakingBadge');
+            const pill = document.getElementById('heroCaptionPill');
+            const captionText = document.getElementById('heroCaptionText');
+
+            if (navEq) navEq.classList.toggle('is-speaking', active);
+            if (navLabel) navLabel.textContent = active ? 'Stop Intro' : 'Play Intro';
+            if (heroCta) heroCta.textContent = active ? 'Stop Intro' : "Play Diksha's Intro";
+            if (stage) stage.classList.toggle('is-talking', active);
+
+            if (badge) {
+                badge.classList.toggle('hidden', !active);
+                badge.classList.toggle('flex', active);
+            }
+
+            if (pill && captionText) {
+                if (active && showCaption) {
+                    captionText.textContent = VOICE_INTRO_SCRIPT;
+                    pill.classList.remove('hidden');
+                } else {
+                    pill.classList.add('hidden');
+                }
+            }
+        }
+
+        function pickPreferredVoice() {
+            try {
+                const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+                if (!voices.length) return null;
+                return (
+                    voices.find(v => /en-IN/i.test(v.lang) && /female|neerja|heera|google/i.test(v.name)) ||
+                    voices.find(v => /en-IN/i.test(v.lang)) ||
+                    voices.find(v => /en/i.test(v.lang) && /female|samantha|zira|google uk english female|aria|jenny/i.test(v.name)) ||
+                    voices.find(v => /en/i.test(v.lang)) ||
+                    voices[0]
+                );
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function toggleVoiceIntro() {
+            // If a talking video (.mp4) is loaded, control its playback directly
+            if (hasTalkingVideo && heroVideo) {
+                if (!heroVideo.paused && !heroVideo.ended) {
+                    heroVideo.pause();
+                    setVoiceUI(false, false);
+                } else {
+                    if (heroVideo.ended) heroVideo.currentTime = 0;
+                    const playPromise = heroVideo.play();
+                    if (playPromise && typeof playPromise.then === 'function') {
+                        playPromise
+                            .then(() => setVoiceUI(true, false))
+                            .catch(() => {
+                                setVoiceUI(false, false);
+                                showToast('Click Play again to start audio playback.');
+                            });
+                    } else {
+                        setVoiceUI(true, false);
+                    }
+                }
+                return;
+            }
+
+            // Fallback: crisp, upbeat Web Speech API voice intro when no video is loaded
+            if (!('speechSynthesis' in window)) {
+                showToast('Voice playback is not supported in this browser.');
+                return;
+            }
+
+            try {
+                if (isSpeaking || window.speechSynthesis.speaking) {
+                    window.speechSynthesis.cancel();
+                    setVoiceUI(false, false);
+                    return;
+                }
+
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(VOICE_INTRO_SCRIPT);
+                const voice = pickPreferredVoice();
+                if (voice) utterance.voice = voice;
+                utterance.lang = (voice && voice.lang) || 'en-IN';
+                utterance.rate = 1.12;
+                utterance.pitch = 1.05;
+
+                utterance.onstart = () => setVoiceUI(true, true);
+                utterance.onend = () => setVoiceUI(false, false);
+                utterance.onerror = () => setVoiceUI(false, false);
+
+                setVoiceUI(true, true);
+                window.speechSynthesis.speak(utterance);
+            } catch (err) {
+                setVoiceUI(false, false);
+                showToast('Could not start voice intro.');
+            }
+        }
+
+        /* ---------------------------------------------------------
+           2. TALKING VIDEO STAGE & EMBEDDED HTML EXPORT
+        --------------------------------------------------------- */
+        const heroVideo = document.getElementById('heroVideo');
+        const heroFallback = document.getElementById('heroPhotoFallback');
+        const loadVideoBtn = document.getElementById('loadVideoBtn');
+        const floorShadow = document.getElementById('floorShadow');
+        const blendToggleBtn = document.getElementById('blendToggleBtn');
+        const downloadBtn = document.getElementById('downloadEmbeddedBtn');
+        let embeddedVideoDataUrl = null;
+        let blendMode = 'multiply';
+
+        function activateTalkingVideoUI() {
+            hasTalkingVideo = true;
+            heroVideo.classList.remove('hidden');
+            if (heroFallback) heroFallback.classList.add('hidden');
+            if (loadVideoBtn) loadVideoBtn.classList.add('hidden');
+            if (floorShadow) floorShadow.classList.remove('hidden');
+            if (blendToggleBtn) blendToggleBtn.classList.remove('hidden');
+            heroVideo.onended = () => setVoiceUI(false);
+        }
+
+        function toggleBlendMode() {
+            blendMode = blendMode === 'multiply' ? 'soft' : 'multiply';
+            heroVideo.classList.toggle('blend-soft', blendMode === 'soft');
+            heroVideo.classList.toggle('blend-multiply', blendMode === 'multiply');
+            blendToggleBtn.querySelector('span').textContent = blendMode === 'multiply' ? 'Blend: Seamless' : 'Blend: Soft';
+        }
+
+        function handleVideoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Play immediately via object URL for zero lag
+            const objectUrl = URL.createObjectURL(file);
+            heroVideo.src = objectUrl;
+            activateTalkingVideoUI();
+            downloadBtn.classList.add('hidden');
+            showToast('Talking video loaded! Preparing downloadable HTML...');
+            toggleVoiceIntro();
+
+            // Convert video to Base64 Data URL so it can be embedded into a downloadable index.html
+            try {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    embeddedVideoDataUrl = ev.target.result;
+                    downloadBtn.classList.remove('hidden');
+                    showToast('Ready! Click "Save HTML with Video" to download.');
+                };
+                reader.onerror = () => {
+                    showToast('Video loaded for preview, but could not prepare embedded export.');
+                };
+                reader.readAsDataURL(file);
+            } catch (err) {
+                showToast('Video loaded for preview.');
+            }
+        }
+
+        function downloadEmbeddedHtml() {
+            if (!embeddedVideoDataUrl) {
+                showToast('Please load a talking video (.mp4) first.');
+                return;
+            }
+            try {
+                const clone = document.documentElement.cloneNode(true);
+                const vid = clone.querySelector('#heroVideo');
+                if (vid) {
+                    vid.setAttribute('src', embeddedVideoDataUrl);
+                    vid.classList.remove('hidden');
+                    vid.classList.toggle('blend-soft', blendMode === 'soft');
+                    vid.classList.toggle('blend-multiply', blendMode === 'multiply');
+                }
+                // Remove all upload buttons, file input, and fallback placeholder from exported HTML
+                ['#heroPhotoFallback', '#loadVideoBtn', '#downloadEmbeddedBtn', '#blendToggleBtn', '#videoInput'].forEach(sel => {
+                    const el = clone.querySelector(sel);
+                    if (el) el.remove();
+                });
+                const sh = clone.querySelector('#floorShadow');
+                if (sh) sh.classList.remove('hidden');
+                const stage = clone.querySelector('#standingStage');
+                if (stage) stage.classList.remove('is-talking');
+                const badge = clone.querySelector('#speakingBadge');
+                if (badge) { badge.classList.add('hidden'); badge.classList.remove('flex'); }
+                const pill = clone.querySelector('#heroCaptionPill');
+                if (pill) pill.classList.add('hidden');
+
+                const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Downloaded clean index.html with your talking video embedded!');
+            } catch (err) {
+                showToast('Export failed — video file may be too large for single-file HTML.');
+            }
+        }
+
+        /* ---------------------------------------------------------
+           3. PERIODIC TABLE OF STACK (INTERACTIVE)
+        --------------------------------------------------------- */
+        const FAMILIES = [
+            { id: 'All', label: 'All (28)', dot: '#171717' },
+            { id: 'languages', label: 'Languages', dot: '#b45309' },
+            { id: 'frontend', label: 'Frontend', dot: '#0369a1' },
+            { id: 'backend', label: 'Backend', dot: '#6d28d9' },
+            { id: 'ai', label: 'AI / ML', dot: '#c2410c' },
+            { id: 'databases', label: 'Databases', dot: '#047857' },
+            { id: 'tools', label: 'Tools & Cloud', dot: '#44403c' }
+        ];
+
+        const ELEMENTS = [
+            { num: '01', sym: 'Jv', name: 'Java', fam: 'languages', desc: 'Core language for OOP architecture, Data Structures, Algorithms, and Spring Boot services.' },
+            { num: '02', sym: 'Py', name: 'Python', fam: 'languages', desc: 'Used for FastAPI microservices, data analysis, NLP pipelines, and ML prototyping.' },
+            { num: '03', sym: 'Sq', name: 'SQL', fam: 'languages', desc: 'ANSI SQL query engineering, indexing, and optimization for relational backends.' },
+            { num: '04', sym: 'Js', name: 'JavaScript', fam: 'languages', desc: 'ES6+ interactive web logic, real-time Socket.io clients, and Node.js servers.' },
+            { num: '05', sym: 'Ts', name: 'TypeScript', fam: 'languages', desc: 'Type-safe React and Remotion video synthesis engineering.' },
+            { num: '06', sym: 'Ht', name: 'HTML5', fam: 'frontend', desc: 'Semantic, accessible document architecture for modern web applications.' },
+            { num: '07', sym: 'Cs', name: 'CSS3', fam: 'frontend', desc: 'Responsive layouts, custom animations, and clean editorial UI styling.' },
+            { num: '08', sym: 'Re', name: 'React.js', fam: 'frontend', desc: 'Component-driven UIs for Realtime Code Editor and PDF-to-Video Synthesis.' },
+            { num: '09', sym: 'Rm', name: 'Remotion', fam: 'frontend', desc: 'Programmatic video generation in React with smooth scene transitions.' },
+            { num: '10', sym: 'Cm', name: 'CodeMirror', fam: 'frontend', desc: 'Live syntax highlighting and collaborative code editor integration.' },
+            { num: '11', sym: 'Sb', name: 'Spring Boot', fam: 'backend', desc: 'Enterprise Java backend framework for scalable REST APIs and microservices.' },
+            { num: '12', sym: 'Fa', name: 'FastAPI', fam: 'backend', desc: 'High-performance Python RESTful microservice framework used at YBI Foundation.' },
+            { num: '13', sym: 'No', name: 'Node.js', fam: 'backend', desc: 'Event-driven JavaScript runtime powering real-time collaboration backends.' },
+            { num: '14', sym: 'Ex', name: 'Express.js', fam: 'backend', desc: 'Lightweight routing and middleware layer for Node.js web services.' },
+            { num: '15', sym: 'So', name: 'Socket.io', fam: 'backend', desc: 'Low-latency WebSockets for multi-room state synchronization and user presence.' },
+            { num: '16', sym: 'Ap', name: 'REST APIs', fam: 'backend', desc: 'Clean, scalable API design with validation, status codes, and Postman testing.' },
+            { num: '17', sym: 'Lm', name: 'LLMs', fam: 'ai', desc: 'Building applied Generative AI workflows and prompt-engineered applications.' },
+            { num: '18', sym: 'Rg', name: 'RAG', fam: 'ai', desc: 'Retrieval-Augmented Generation for grounded, document-aware AI systems.' },
+            { num: '19', sym: 'Sp', name: 'SpaCy NLP', fam: 'ai', desc: 'Natural Language Processing pipelines for text extraction and analysis.' },
+            { num: '20', sym: 'Oc', name: 'Tesseract', fam: 'ai', desc: 'Optical Character Recognition (OCR) for automated document digitization.' },
+            { num: '21', sym: 'Pd', name: 'Pandas', fam: 'ai', desc: 'Quantitative dataset wrangling and analysis (Infosys Springboard Mentee).' },
+            { num: '22', sym: 'Np', name: 'NumPy', fam: 'ai', desc: 'Fast numerical computing and matrix operations for ML modeling.' },
+            { num: '23', sym: 'Sk', name: 'Scikit-learn', fam: 'ai', desc: 'Classical machine learning models, evaluation metrics, and pipelines.' },
+            { num: '24', sym: 'Pg', name: 'PostgreSQL', fam: 'databases', desc: 'Advanced relational database management for structured production workloads.' },
+            { num: '25', sym: 'My', name: 'MySQL', fam: 'databases', desc: 'Optimized relational storage and ANSI SQL tuning for FastAPI microservices.' },
+            { num: '26', sym: 'Mg', name: 'MongoDB', fam: 'databases', desc: 'Flexible NoSQL document database for full-stack web apps.' },
+            { num: '27', sym: 'Dk', name: 'Docker', fam: 'tools', desc: 'Containerization for consistent development and cloud deployments.' },
+            { num: '28', sym: 'Aw', name: 'AWS & Git', fam: 'tools', desc: 'Cloud fundamentals (AWS), Git/GitHub version control, Maven, and Postman.' }
+        ];
+
+        let activeFamily = 'All';
+
+        function renderFamilyFilters() {
+            document.getElementById('familyFilterBar').innerHTML = FAMILIES.map(f => {
+                const isActive = f.id === activeFamily;
+                return `
+                    <button onclick="setFamily('${f.id}')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+                        isActive
+                            ? 'bg-neutral-900 text-[#faf9f5] shadow-sm'
+                            : 'bg-[#faf9f5] border border-neutral-900/12 text-neutral-600 hover:border-neutral-900'
+                    }">
+                        <span class="w-2 h-2 rounded-full" style="background:${isActive ? '#faf9f5' : f.dot}"></span>
+                        <span>${f.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setFamily(fam) {
+            activeFamily = fam;
+            renderFamilyFilters();
+            renderPeriodicTable();
+            const firstMatch = fam === 'All' ? ELEMENTS[0] : ELEMENTS.find(e => e.fam === fam);
+            if (firstMatch) inspectElement(firstMatch);
+        }
+
+        function inspectElement(el) {
+            document.getElementById('inspAtomic').textContent = `ELEMENT ${el.num} · ${el.fam.toUpperCase()}`;
+            document.getElementById('inspBadge').textContent = el.sym;
+            document.getElementById('inspName').textContent = el.name;
+            document.getElementById('inspDesc').textContent = el.desc;
+        }
+
+        function renderPeriodicTable() {
+            const grid = document.getElementById('periodicGrid');
+            grid.innerHTML = ELEMENTS.map((el, i) => {
+                const lit = activeFamily !== 'All' && el.fam === activeFamily;
+                const dimmed = activeFamily !== 'All' && el.fam !== activeFamily;
+                return `
+                    <button
+                        type="button"
+                        onmouseenter="inspectElement(ELEMENTS[${i}])"
+                        onclick="inspectElement(ELEMENTS[${i}])"
+                        class="pt-tile fam-${el.fam} ${lit ? 'tile-lit' : ''} ${dimmed ? 'tile-dimmed' : ''} p-2.5 sm:p-3 flex flex-col justify-between aspect-square text-left"
+                    >
+                        <span class="font-mono-ed text-[9px] opacity-55">${el.num}</span>
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">${el.sym}</span>
+                        <span class="text-[9px] sm:text-[10px] opacity-75 truncate w-full">${el.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /* ---------------------------------------------------------
+           4. HORIZONTAL ACCORDION WORK DECK + LIVE GITHUB REPOS
+        --------------------------------------------------------- */
+        function expandWorkPanel(index) {
+            const panels = document.querySelectorAll('#workDeck .work-panel');
+            panels.forEach((p, i) => p.classList.toggle('expanded', i === index));
+        }
+
+        async function fetchGitHubRepos() {
+            const badge = document.getElementById('ghBadge');
+            const list = document.getElementById('ghRepoList');
+            try {
+                const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=12`);
+                if (!res.ok) throw new Error('rate');
+                const repos = await res.json();
+                badge.textContent = `Live · ${repos.length} Repos`;
+                list.innerHTML = repos.map(r => `
+                    <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="p-4 rounded-xl bg-[#f3f1eb] border border-neutral-900/10 hover:bg-neutral-900 hover:text-white transition-colors flex flex-col justify-between gap-2 group">
+                        <div class="flex items-center justify-between text-[10px] font-mono-ed opacity-60">
+                            <span>${r.language || 'Code'}</span>
+                            <span>&#9733; ${r.stargazers_count || 0}</span>
+                        </div>
+                        <p class="font-bold text-xs capitalize truncate">${r.name.replace(/[-_]/g, ' ')}</p>
+                        <p class="text-[11px] opacity-70 line-clamp-2">${r.description || 'Public repository by Diksha Singh.'}</p>
+                    </a>
+                `).join('');
+            } catch (err) {
+                badge.textContent = 'GitHub Linked';
+                list.innerHTML = `
+                    <a href="https://github.com/${GITHUB_USER}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="col-span-full p-5 rounded-xl bg-[#f3f1eb] border border-neutral-900/10 text-center text-xs font-mono-ed hover:bg-neutral-900 hover:text-white transition-colors">
+                        Explore all repositories at github.com/${GITHUB_USER} &nearr;
+                    </a>
+                `;
+            }
+        }
+
+        /* ---------------------------------------------------------
+           5. CERTIFICATIONS HOVER & GIANT-YEAR TIMELINE
+        --------------------------------------------------------- */
+        function setActiveCert(el) {
+            document.querySelectorAll('.cert-row').forEach(r => r.classList.remove('cert-active'));
+            el.classList.add('cert-active');
+        }
+
+        const TIMELINE = [
+            {
+                year: '2026',
+                type: 'EDUCATION',
+                period: '2022 – 2026',
+                title: 'B.Tech in Computer Science & Engineering',
+                org: 'SRM Institute of Science and Technology, Modinagar',
+                score: 'CGPA: 9.53 / 10',
+                bullets: [
+                    'Focused on Data Structures, Algorithms, System Design, Backend Engineering, and AI/ML.',
+                    'Built Realtime Code Editor and Automated PDF to Video Synthesis.'
+                ]
+            },
+            {
+                year: '2024',
+                type: 'EXPERIENCE',
+                period: 'Jun 2024 – Jul 2024',
+                title: 'Infosys Springboard & YBI Foundation',
+                org: 'Data Analysis Mentee & Python Programming Intern (Virtual)',
+                score: '2 Virtual Internships',
+                bullets: [
+                    'Infosys Springboard: Quantitative data analysis with Pandas & NumPy and Matplotlib BI dashboards.',
+                    'YBI Foundation: Architected a Python FastAPI RESTful microservice and optimized ANSI SQL queries for MySQL.'
+                ],
+                link: 'https://drive.google.com/file/d/1aU_GQhHNSgpQARrGbCDJhTZo7jx8B4-7/view?usp=sharing'
+            },
+            {
+                year: '2022',
+                type: 'EDUCATION',
+                period: '2021 – 2022',
+                title: 'Class XII — PCMC',
+                org: 'Model School Dalmianagar, Bihar',
+                score: 'Score: 80.04%',
+                bullets: [
+                    'Completed Senior Secondary education with Physics, Chemistry, Mathematics, and Computer Science.'
+                ]
+            },
+            {
+                year: '2020',
+                type: 'EDUCATION',
+                period: '2019 – 2020',
+                title: 'Class X — General',
+                org: 'Model School Dalmianagar, Bihar',
+                score: 'Score: 78%',
+                bullets: [
+                    'Built strong analytical and mathematical foundations.'
+                ]
+            }
+        ];
+
+        function selectTimeline(idx) {
+            const item = TIMELINE[idx];
+            document.getElementById('timelineBigYear').textContent = item.year;
+            document.querySelectorAll('.tl-btn').forEach((btn, i) => {
+                btn.className = i === idx
+                    ? 'tl-btn px-4 py-1.5 rounded-full text-xs font-mono-ed bg-neutral-900 text-white transition-colors'
+                    : 'tl-btn px-4 py-1.5 rounded-full text-xs font-mono-ed bg-[#faf9f5] border border-neutral-900/15 text-neutral-600 hover:border-neutral-900 transition-colors';
+            });
+            document.getElementById('timelineCard').innerHTML = `
+                <div class="flex items-center justify-between gap-2 font-mono-ed text-[11px] uppercase tracking-widest text-neutral-400">
+                    <span>${item.type}</span>
+                    <span>${item.period}</span>
+                </div>
+                <div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-neutral-900">${item.title}</h3>
+                    <p class="text-sm text-neutral-500 mt-1">${item.org}</p>
+                </div>
+                <ul class="space-y-2 text-sm text-neutral-600 list-disc list-inside leading-relaxed">
+                    ${item.bullets.map(b => `<li>${b}</li>`).join('')}
+                </ul>
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                    <span class="px-3.5 py-1.5 rounded-full bg-[#f3f1eb] border border-neutral-900/10 font-mono-ed text-xs font-semibold text-neutral-900">${item.score}</span>
+                    ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="font-mono-ed text-xs text-neutral-900 underline underline-offset-4">View YBI Certificate &nearr;</a>` : ''}
+                </div>
+            `;
+        }
+
+        /* ---------------------------------------------------------
+           6. MODALS, FORM, CLIPBOARD & SCROLL SPY
+        --------------------------------------------------------- */
+        function openResumeModal() {
+            const m = document.getElementById('resumeModal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeResumeModal() {
+            const m = document.getElementById('resumeModal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            t.classList.remove('hidden'); t.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+        }
+
+        function copyEmail() {
+            const ta = document.createElement('textarea');
+            ta.value = 'diksha87037@gmail.com';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast('Copied: diksha87037@gmail.com'); }
+            catch (e) { showToast('Email: diksha87037@gmail.com'); }
+            document.body.removeChild(ta);
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const n = document.getElementById('cName').value.trim();
+            const em = document.getElementById('cEmail').value.trim();
+            const msg = document.getElementById('cMessage').value.trim();
+            const emOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+            document.getElementById('errName').classList.toggle('hidden', n.length > 0);
+            document.getElementById('errEmail').classList.toggle('hidden', emOk);
+            document.getElementById('errMsg').classList.toggle('hidden', msg.length >= 10);
+            if (n && emOk && msg.length >= 10) {
+                e.target.reset();
+                showToast('Message sent! Thank you for reaching out.');
+            }
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Init on load
+        window.onload = function () {
+            // Check if an embedded video is already present or if ./intro.mp4 exists in the repo
+            if (heroVideo) {
+                const existingSrc = heroVideo.getAttribute('src');
+                if (existingSrc && existingSrc.startsWith('data:video')) {
+                    activateTalkingVideoUI();
+                } else {
+                    heroVideo.onloadeddata = () => activateTalkingVideoUI();
+                    heroVideo.onerror = () => {
+                        heroVideo.removeAttribute('src');
+                    };
+                    heroVideo.src = './intro.mp4';
+                }
+            }
+            renderFamilyFilters();
+            renderPeriodicTable();
+            selectTimeline(0);
+            fetchGitHubRepos();
+        };
+    </script>
+</body>
+</html>
